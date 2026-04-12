@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FridgeGenius AI — Free AI Recipe Generator from Fridge Ingredients</title>
+  <meta name="description" content="Turn what's in your fridge into delicious recipes instantly. FridgeGenius AI uses on-device Gemini Nano to generate recipes, nutrition info, and grocery lists — 100% private, no data leaves your device." />
+  <meta name="keywords" content="fridge recipe generator, AI recipe app, what to cook tonight, meal ideas, recipe from ingredients, Chrome extension, keto recipes, vegan recipes, on-device AI" />
+  <meta property="og:title" content="FridgeGenius AI — Free Recipe Generator" />
+  <meta property="og:description" content="AI recipes from your fridge. On-device, private, instant." />
+  <style>
+    :root { --orange: #D94F0D; --green: #2A9462; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, sans-serif; background: #FEFAF4; color: #2C1810; }
+    nav { background: #fff; border-bottom: 1px solid #E8DDD0; padding: 14px 32px; display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { font-size: 20px; font-weight: 800; color: var(--orange); }
+    .nav-link { font-size: 14px; color: #8B7355; text-decoration: none; }
+    .hero { max-width: 800px; margin: 60px auto; padding: 0 24px; text-align: center; }
+    .hero-badge { display: inline-block; background: #E3F5EC; color: var(--green); font-size: 13px; font-weight: 600; padding: 5px 14px; border-radius: 99px; margin-bottom: 20px; }
+    h1 { font-size: clamp(28px, 5vw, 46px); font-weight: 900; line-height: 1.15; margin-bottom: 18px; }
+    h1 span { color: var(--orange); }
+    .hero-sub { font-size: 17px; color: #6B5040; max-width: 560px; margin: 0 auto 36px; line-height: 1.65; }
+    .cta-btn { display: inline-block; padding: 16px 36px; background: var(--orange); color: #fff; font-size: 16px; font-weight: 700; border-radius: 12px; text-decoration: none; box-shadow: 0 4px 20px rgba(217,79,13,.35); transition: opacity .2s; }
+    .cta-btn:hover { opacity: .88; }
+    .privacy-note { margin-top: 14px; font-size: 13px; color: #8B7355; }
+    .features { max-width: 900px; margin: 64px auto; padding: 0 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+    .feat { background: #fff; border: 1px solid #E8DDD0; border-radius: 14px; padding: 22px; }
+    .feat-icon { font-size: 28px; margin-bottom: 10px; }
+    .feat-title { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+    .feat-desc { font-size: 13px; color: #8B7355; line-height: 1.55; }
+    .pricing { max-width: 900px; margin: 0 auto 80px; padding: 0 24px; text-align: center; }
+    .pricing h2 { font-size: 26px; font-weight: 800; margin-bottom: 8px; }
+    .pricing-sub { font-size: 15px; color: #8B7355; margin-bottom: 36px; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    .price-card { background: #fff; border: 1.5px solid #E8DDD0; border-radius: 14px; padding: 22px 18px; text-align: left; }
+    .price-card.featured { border-color: var(--green); }
+    .plan-label { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+    .plan-price { font-size: 22px; font-weight: 800; color: var(--orange); margin-bottom: 14px; }
+    .plan-price small { font-size: 13px; font-weight: 400; color: #8B7355; }
+    .plan-feat { font-size: 13px; color: #4A3828; margin-bottom: 5px; }
+    footer { background: #fff; border-top: 1px solid #E8DDD0; padding: 24px 32px; text-align: center; font-size: 13px; color: #8B7355; }
+    footer a { color: var(--orange); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <nav>
+    <span class="nav-logo">🍳 FridgeGenius AI</span>
+    <a href="privacy.html" class="nav-link">Privacy Policy</a>
+  </nav>
+
+  <section class="hero">
+    <span class="hero-badge">🔒 100% On-Device · Zero Data Sharing</span>
+    <h1>Turn Your Fridge Into <span>Delicious Recipes</span> in Seconds</h1>
+    <p class="hero-sub">Type in what you have. FridgeGenius AI instantly generates practical, personalised recipes using on-device Gemini Nano — no internet required, no data collected.</p>
+    <a href="https://chromewebstore.google.com/detail/fridgegenius-ai/YOUR_EXTENSION_ID" class="cta-btn">
+      🍳 Add to Chrome — Free
+    </a>
+    <p class="privacy-note">🔒 All processing on-device. Nothing leaves your browser. Free forever.</p>
+  </section>
+
+  <div class="features">
+    <div class="feat"><div class="feat-icon">🧑‍🍳</div><div class="feat-title">AI Recipe Generation</div><div class="feat-desc">Just type your ingredients and get 3 full, practical recipes instantly using on-device Gemini Nano.</div></div>
+    <div class="feat"><div class="feat-icon">🥗</div><div class="feat-title">Diet Filters</div><div class="feat-desc">Keto, vegan, gluten-free, dairy-free, paleo, halal, low-carb — filter recipes to your lifestyle.</div></div>
+    <div class="feat"><div class="feat-icon">📊</div><div class="feat-title">Nutrition Details</div><div class="feat-desc">See calories, protein, carbs, and fat estimates for every recipe with a Monthly+ plan.</div></div>
+    <div class="feat"><div class="feat-icon">📅</div><div class="feat-title">Weekly Meal Plans</div><div class="feat-desc">Generate a full week of meals and copy your grocery list with a single click (Yearly+).</div></div>
+    <div class="feat"><div class="feat-icon">🔒</div><div class="feat-title">Total Privacy</div><div class="feat-desc">Everything runs on your device using Chrome's built-in AI. Your fridge is your business.</div></div>
+    <div class="feat"><div class="feat-icon">💾</div><div class="feat-title">Save Favourites</div><div class="feat-desc">Save your best recipes locally and access them anytime — even offline.</div></div>
+  </div>
+
+  <section class="pricing">
+    <h2>Simple, Transparent Pricing</h2>
+    <p class="pricing-sub">Start free. Upgrade when you're ready.</p>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="plan-label">Free</div>
+        <div class="plan-price">$0 <small>forever</small></div>
+        <div class="plan-feat">✅ 5 recipes/day</div>
+        <div class="plan-feat">✅ Basic recipe generation</div>
+        <div class="plan-feat">✅ Save recipes</div>
+      </div>
+      <div class="price-card">
+        <div class="plan-label">Monthly</div>
+        <div class="plan-price">$6.99 <small>/mo</small></div>
+        <div class="plan-feat">✅ Unlimited recipes</div>
+        <div class="plan-feat">✅ Diet filters</div>
+        <div class="plan-feat">✅ Full nutrition details</div>
+      </div>
+      <div class="price-card featured">
+        <div class="plan-label">🏆 Yearly — Best Value</div>
+        <div class="plan-price">$59 <small>/yr (~29% off)</small></div>
+        <div class="plan-feat">✅ Everything in Monthly</div>
+        <div class="plan-feat">✅ Weekly meal plans</div>
+        <div class="plan-feat">✅ Grocery list export</div>
+      </div>
+      <div class="price-card">
+        <div class="plan-label">Lifetime</div>
+        <div class="plan-price">$149 <small>once</small></div>
+        <div class="plan-feat">✅ Everything forever</div>
+        <div class="plan-feat">✅ All future updates</div>
+        <div class="plan-feat">✅ Never pay again</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2025 FridgeGenius AI ·
+    <a href="privacy.html">Privacy Policy</a> ·
+    <a href="mailto:imdarkmessiah007@gmail.com">Support</a>
+  </footer>
+</body>
+</html>
